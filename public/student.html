@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Attendance</title>
+  <link rel="stylesheet" href="attendance.css">
+</head>
+<body>
+  <header class="topbar"><div><p class="eyebrow">COLLEGE PORTAL</p><h1>Student Dashboard</h1></div><button id="logoutBtn" class="secondary">Logout</button></header>
+  <main class="page">
+    <section class="panel"><h2 id="welcome">Your attendance</h2><p class="muted">Attendance percentages are based on recorded classes.</p></section>
+    <section class="panel"><h2>Subject-wise Attendance</h2><div class="table-wrap"><table><thead><tr><th>Subject</th><th>Attended</th><th>Absent</th><th>Total</th><th>Percentage</th></tr></thead><tbody id="summaryRows"></tbody></table></div></section>
+    <section class="panel"><h2>Attendance History</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Subject</th><th>Status</th></tr></thead><tbody id="historyRows"></tbody></table></div></section>
+    <section class="panel"><h2>Internal Marks</h2><div class="table-wrap"><table><thead><tr><th>Subject</th><th>Assessment</th><th>Marks</th></tr></thead><tbody id="marksRows"></tbody></table></div></section>
+    <p id="message" class="message" role="status"></p>
+  </main>
+  <script src="student.js"></script>
+  <script src="/campusgpt-widget.js" defer></script>
+</body>
+</html>

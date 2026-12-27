@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Why Choose VIM</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Why Choose VIM Section -->
+    <section class="why-vim">
+
+        <!-- Full-width dark blue rectangle -->
+        <div class="title-box">
+            <h1>WHY CHOOSE VIM?</h1>
+        </div>
+
+        <!-- Pictures and Names -->
+        <div class="image-gallery">
+            
+             <div class="gallery-item">
+                <img src="Images/college campus.jpeg"
+                     alt="college campus"
+                     onclick="openImage(this)">
+                <h3> College Campus</h3>
+            </div>
+
+            <div class="gallery-item">
+                <img src="Images/classroom.jpeg "                  
+                  alt="Class Room"
+                     onclick="openImage(this)">
+                <h3>  Interactive Classroom</h3>
+            </div>
+
+            
+             <div class="gallery-item">
+                <img src="Images/library.jpeg"
+                     alt="library"
+                     onclick="openImage(this)">
+                <h3>College Library</h3>
+            </div>
+
+ <div class="gallery-item">
+                <img src="Images/pl.jpeg"
+                     onclick="openImage(this)">
+                <h3>Placement Cell</h3>
+            </div>
+            
+
+           
+            <div class="gallery-item">
+                <img src="Images/smart.jpeg"
+                     alt=" projector "
+                     onclick="openImage(this)">
+                <h3>  digital Projection  Classrooms</h3>
+            </div>
+
+            <div class="gallery-item">
+                <img src="Images/sports.jpeg"
+                     alt="Sports and Activities"
+                     onclick="">
+                <h3>Sports and Activities</h3>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Enlarged Image Popup -->
+    <div id="imageModal" class="modal" onclick="closeImage()">
+
+        <span class="close" onclick="closeImage()">&times;</span>
+
+        <img id="largeImage" class="modal-content" alt="">
+
+        <h3 id="imageCaption"></h3>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script src="/campusgpt-widget.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academics | College Website</title>
+
+    <link rel="stylesheet" href="academics.css">
+</head>
+<body>
+
+    <!-- Academics Heading -->
+    <header class="academics-box">
+        <h1>Academics</h1>
+    </header>
+
+    <!-- Course Blocks -->
+    <main>
+        <section class="programs">
+            <div class="programs-heading">
+                <h2>Explore Our Programmes</h2>
+                <p>Choose your course to explore course details and faculty.</p>
+            </div>
+
+            <div class="course-grid">
+
+                <!-- BCA Block -->
+                <article class="course-card bca-card">
+                    <span class="course-level">UG PROGRAMME</span>
+                    <div class="course-icon">💻</div>
+                    <h2>BCA</h2>
+                    <h3>Bachelor of Computer Applications</h3>
+                    <p>Learn programming, software development,
+                       databases and information technology.</p>
+                    <button type="button" data-course="bca">
+                        Explore BCA →
+                    </button>
+                </article>
+
+                <!-- BBA Block -->
+                <article class="course-card bba-card">
+                    <span class="course-level">UG PROGRAMME</span>
+                    <div class="course-icon">📊</div>
+                    <h2>BBA</h2>
+                    <h3>Bachelor of Business Administration</h3>
+                    <p>Explore management, marketing, finance
+                       and entrepreneurship.</p>
+                    <button type="button" data-course="bba">
+                        Explore BBA →
+                    </button>
+                </article>
+
+                <!-- MBA Block -->
+                <article class="course-card mba-card">
+                    <span class="course-level">PG PROGRAMME</span>
+                    <div class="course-icon">🎓</div>
+                    <h2>MBA</h2>
+                    <h3>Master of Business Administration</h3>
+                    <p>Develop leadership, business strategy
+                       and advanced management skills.</p>
+                    <button type="button" data-course="mba">
+                        Explore MBA →
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- BCA Course Information -->
+        <section id="bca" class="course-details" hidden>
+            <h2>BCA - Course Information</h2>
+            <p>
+                BCA is an undergraduate programme focused on computer
+                applications, programming, software development and IT.
+            </p>
+
+            <h3>Course Details</h3>
+            <p><strong>Level:</strong> Undergraduate (UG)</p>
+            <p><strong>Duration:</strong> Typically 3 years</p>
+            <p><strong>Eligibility:</strong> As per college admission rules</p>
+
+            <h3>BCA Department Teachers</h3>
+            <div class="teacher-container">
+                <article class="teacher-card">
+                    <img src=" alt="BCA teacher 1">
+                    <h4>Prof. Saumya Rao
+</h4>
+                    <p>Head of the Department</p>
+                </article>
+
+                <article class="teacher-card">
+                    <img src="images/bca-teacher2.jpg" alt="BCA teacher 2">
+                    <h4>Teacher Name 2</h4>
+                    <p>Assistant Professor</p>
+                </article>
+
+                <article class="teacher-card">
+                    <img src="images/bca-teacher3.jpg" alt="BCA teacher 3">
+                    <h4>Teacher Name 3</h4>
+                    <p>Assistant Professor</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- BBA Course Information -->
+        <section id="bba" class="course-details" hidden>
+            <h2>BBA - Course Information</h2>
+            <p>
+                BBA is an undergraduate programme covering business
+                management, marketing, finance and human resources.
+            </p>
+
+            <h3>Course Details</h3>
+            <p><strong>Level:</strong> Undergraduate (UG)</p>
+            <p><strong>Duration:</strong> Typically 3 years</p>
+            <p><strong>Eligibility:</strong> As per college admission rules</p>
+
+            <h3>BBA Department Teachers</h3>
+            <div class="teacher-container">
+                <article class="teacher-card">
+                    <img src="images/bba-teacher1.jpg" alt="BBA teacher 1">
+                    <h4>Teacher Name 1</h4>
+                    <p>Head of Department</p>
+                </article>
+
+                <article class="teacher-card">
+                    <img src="images/bba-teacher2.jpg" alt="BBA teacher 2">
+                    <h4>Teacher Name 2</h4>
+                    <p>Assistant Professor</p>
+                </article>
+
+                <article class="teacher-card">
+                    <img src="images/bba-teacher3.jpg" alt="BBA teacher 3">
+                    <h4>Teacher Name 3</h4>
+                    <p>Assistant Professor</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- MBA Course Information -->
+        <section id="mba" class="course-details" hidden>
+            <h2>MBA - Course Information</h2>
+            <p>
+                MBA is a postgraduate programme covering advanced management,
+                leadership, business strategy and finance.
+            </p>
+
+            <h3>Course Details</h3>
+            <p><strong>Level:</strong> Postgraduate (PG)</p>
+            <p><strong>Duration:</strong> Typically 2 years</p>
+            <p><strong>Eligibility:</strong> As per college admission rules</p>
+
+            <h3>MBA Department Teachers</h3>
+            <div class="teacher-container">
+                <article class="teacher-card">
+                    <img src="images/mba-teacher1.jpg" alt="MBA teacher 1">
+                    <h4>teacher name
+</h4>
+                    <p>Head of DEPARTMENT                </article>
+
+                <article class="teacher-card">
+                    <img src="images/mba-teacher2.jpg" alt="MBA teacher 2">
+                    <h4>Teacher Name 2</h4>
+                    <p>Associate Professor</p>
+                </article>
+
+                <article class="teacher-card">
+                    <img src="images/mba-teacher3.jpg" alt="MBA teacher 3">
+                    <h4>Teacher Name 3</h4>
+                    <p>Assistant Professor</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="academics.js"></script>
+</body>
+</html>

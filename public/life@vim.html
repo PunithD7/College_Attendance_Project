@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Life @ VIM</title>
+
+<style>
+
+/* General Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Gorgia;
+    background: #f4f6fa;
+    padding: 25px;
+}
+
+/* Main Heading */
+
+.heading {
+    background: #082b59;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-bottom: 35px;
+    border-radius: 5px;
+}
+
+.heading h1 {
+    font-size: 32px;
+    letter-spacing: 2px;
+}
+
+/* Gallery Section */
+
+.gallery-section {
+    margin-bottom: 45px;
+}
+
+.gallery-section h2 {
+    color: #082b59;
+    font-size: 25px;
+    margin-bottom: 18px;
+    border-left: 5px solid #082b59;
+    padding-left: 12px;
+}
+
+/* Gallery Layout */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* Image Popup */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox img {
+    max-width: 85%;
+    max-height: 85%;
+    border-radius: 8px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+    .gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .gallery img {
+        height: 130px;
+    }
+
+    .heading h1 {
+        font-size: 25px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Main Heading -->
+
+<header class="heading">
+    <h1>LIFE @ VIM</h1>
+</header>
+<!-- FRESHERS PARTY-->
+
+<section class="gallery-section">
+
+    <h2>Freshers day</h2>
+
+    <div class="gallery">
+
+        <img src="Images/Screenshot 2026-11-03 224153.png"
+             alt="Freshers Day">
+
+        <img src="Images/freshers2.jpeg"             alt="Freshers  Day">
+
+        <img src="Images/freshers3.jpeg"
+             alt="Freshers  Day">
+
+        <img src="Images/freshers4.jpeg"
+             alt="Freshers  Day">
+
+       <img src="Images/freshers5.jpeg"
+             alt="Freshers  Day"> 
+
+            </div>
+
+</section>
+
+<!-- CULTURALS DAY -->
+
+<section class="gallery-section">
+
+    <h2>Culturals day</h2>
+
+    <div class="gallery">
+
+        <img src="Images/cultural6.jpeg"
+             alt="culturals Day">
+
+        <img src="Images/cultural2.jpeg"
+             alt="culturals Day">
+
+        <img src="Images/cultural4.jpeg"
+             alt="culturals Day">
+
+        <img src="Images/cultural1.jpeg"
+             alt="culturals Day">
+
+<img src="Images/cultural7.jpeg"
+             alt="culturals Day">
+
+
+
+            </div>
+
+</section>
+
+
+
+<!-- IBM -->
+
+<section class="gallery-section">
+
+    <h2>IBM Skills Build</h2>
+
+    <div class="gallery">
+
+        <img src="Images/IBM1.jpeg"
+             alt="IBM Skills Build">
+
+        <img src="Images/IBM2.jpeg"
+             alt="IBM Skills Build">
+
+        <img src="Images/IBM3.jpeg"
+             alt="IBM Skills Build">
+
+        <img src="Images/IBM4.jpeg"
+             alt="IBM Skills Build">
+
+        <img src="Images/IBM6.jpeg"
+             alt="Sports Day 5">
+
+    </div>
+</section>
+
+
+        <!-- GRADUATION DAY -->
+
+<section class="gallery-section">
+
+    <h2>Graduation day</h2>
+
+    <div class="gallery">
+
+        <img src="Images/Gratusation1.jpeg"
+             alt="Graduation Day">
+
+        <img src="Images/gratuation2.jpeg"
+             alt="Graduation Day">
+
+        <img src="Images/gratuation3.jpeg"
+             alt="Graduation Day">
+
+        <img src="Images/gratuation4.jpeg"
+             alt="Graduation Day">
+
+            </div>
+
+</section>
+
+
+
+
+
+
+<!-- ANNUAL DAY -->
+
+<section class="gallery-section">
+
+    <h2>Annual day</h2>
+
+    <div class="gallery">
+
+        <img src="Images/annualday1 (1).jpeg"
+             alt="Annual Day">
+
+        <img src="Images/annualday2.jpeg"
+             alt="Annual Day">
+
+        <img src="Images/annualday3.jpeg"
+             alt="Annual Day">
+
+        <img src="Images/annualday4.jpeg"
+             alt="Annual Day">
+
+            </div>
+
+</section>
+
+
+<!-- HINDI DHIWAS DAY -->
+
+<section class="gallery-section">
+
+    <h2>Hindi Dhiwas Day</h2>
+
+    <div class="gallery">
+
+        <img src="Images/hindi1.jpeg"
+             alt="Hindi Dhiwas Day">
+
+        <img src="Images/hindi2 (2).jpeg"
+             alt="Hindi Dhiwas Day">
+
+        <img src="Images/hindi3.jpeg"
+             alt="Hindi Dhiwas Day">
+
+        <img src="Images/hindi4.jpeg"
+             alt="Hindi Dhiwas Day">
+
+        
+
+    </div>
+
+</section>
+
+<!-- NAVRATRI -->
+
+<section class="gallery-section">
+
+    <h2>Navratri</h2>
+
+    <div class="gallery">
+
+        <img src="Images/\nav1.jpeg"
+             alt="Navratri">
+
+        <img src="Images/nav2.jpeg"
+             alt="Navratri">
+
+        <img src="Images/nav3.jpeg"
+             alt="Navratri">
+
+        <img src="Images/nav4.jpeg"
+             alt="Navratri">
+
+         <img src="Images/nav6.jpeg"
+             alt="Navratri">
+
+
+        
+        </div>
+
+</section>
+
+
+
+
+<!-- IMAGE POPUP -->
+
+<div class="lightbox" id="lightbox">
+
+    <span class="close" onclick="closeImage()">
+        &times;
+    </span>
+
+    <img id="largeImage" src="" alt="Large gallery photo">
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// Open image in large size
+
+const images = document.querySelectorAll(".gallery img");
+
+images.forEach(function(image) {
+
+    image.addEventListener("click", function() {
+
+        document.getElementById("lightbox").style.display = "flex";
+
+        document.getElementById("largeImage").src = this.src;
+
+    });
+
+});
+
+
+// Close image popup
+
+function closeImage() {
+
+    document.getElementById("lightbox").style.display = "none";
+
+}
+
+
+// Close when clicking outside image
+
+document.getElementById("lightbox").addEventListener("click", function(event) {
+
+    if (event.target === this) {
+        closeImage();
+    }
+
+});
+
+</script>
+
+<script src="/campusgpt-widget.js" defer></script>
+</body>
+</html>

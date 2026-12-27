@@ -1,0 +1,137 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecturer Dashboard</title>
+  <link rel="stylesheet" href="attendance.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">COLLEGE PORTAL</p>
+      <h1>Lecturer Dashboard</h1>
+    </div>
+    <button id="logoutBtn" class="secondary">Logout</button>
+  </header>
+
+  <main class="page">
+
+    <section class="panel">
+      <h2>Mark Attendance</h2>
+
+      <div class="form-grid">
+        <div>
+          <label for="subject">Subject</label>
+          <select id="subject" required>
+            <option value="">Loading subjects…</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="classDate">Class date</label>
+          <input id="classDate" type="date" required>
+        </div>
+      </div>
+
+      <button id="loadRosterBtn" type="button">
+        Load Student List
+      </button>
+
+      <form id="attendanceForm">
+
+        <div class="form-grid" style="margin:15px 0;">
+          <button type="button" id="allPresentBtn">
+            Mark All Present
+          </button>
+
+          <button type="button" id="allAbsentBtn" class="secondary">
+            Mark All Absent
+          </button>
+        </div>
+
+        <div style="margin-bottom:15px;">
+          <label for="studentSearch">Search Student</label>
+          <input
+            type="search"
+            id="studentSearch"
+            placeholder="Search by register number or name..."
+          >
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Attendance</th>
+              </tr>
+            </thead>
+            <tbody id="rosterRows">
+              <tr>
+                <td colspan="3">
+                  Select a subject and load the list.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <button type="submit">Submit Attendance</button>
+
+      </form>
+
+      <p id="attendanceMessage" class="message" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Enter Internal Marks</h2>
+
+      <form id="marksForm" class="form-grid">
+
+        <div>
+          <label for="marksSubject">Subject</label>
+          <select id="marksSubject" required></select>
+        </div>
+
+        <div>
+          <label for="studentId">Student</label>
+          <select id="studentId" required>
+            <option value="">Load a class list first</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="assessmentName">Assessment</label>
+          <input id="assessmentName" required placeholder="Internal Test 1">
+        </div>
+
+        <div>
+          <label for="marksObtained">Marks obtained</label>
+          <input id="marksObtained" type="number" min="0" step="0.5" required>
+        </div>
+
+        <div>
+          <label for="maxMarks">Maximum marks</label>
+          <input id="maxMarks" type="number" min="0.5" step="0.5" value="20" required>
+        </div>
+
+        <div class="form-action">
+          <button type="submit">Save Marks</button>
+        </div>
+
+      </form>
+
+      <p id="marksMessage" class="message" role="status"></p>
+    </section>
+
+  </main>
+
+  <script src="lecturer.js"></script>
+  <script src="/campusgpt-widget.js" defer></script>
+
+</body>
+</html>

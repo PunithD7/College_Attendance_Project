@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Ask CampusGPT about Vivekananda Institute of Management, courses, student resources, and campus life.">
+  <title>CampusGPT | Vivekananda Institute of Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/campusgpt.css">
+</head>
+<body>
+  <div class="cg-layout" id="app">
+    <aside class="cg-sidebar">
+      <a class="cg-brand" href="/index.html" aria-label="Vivekananda Institute of Management home">
+        <span class="cg-logo" aria-hidden="true">V</span>
+        <span><strong>CampusGPT</strong><small>VIM · Rajajinagar</small></span>
+      </a>
+      <button class="cg-new-chat" id="newChat" type="button"><span aria-hidden="true">＋</span> New chat</button>
+      <label class="cg-search">
+        <span class="visually-hidden">Search conversations</span>
+        <span aria-hidden="true">⌕</span>
+        <input id="searchChats" type="search" placeholder="Search conversations">
+      </label>
+      <div class="cg-section-label">RECENT CONVERSATIONS</div>
+      <nav class="cg-history" id="history" aria-label="Conversation history"></nav>
+      <div class="cg-sidebar-actions">
+        <button type="button" id="collegeInfo"><span aria-hidden="true">⌂</span> About VIM</button>
+        <button type="button" id="openKnowledge"><span aria-hidden="true">▤</span> College knowledge</button>
+        <button type="button" id="openSettings"><span aria-hidden="true">⚙</span> AI connection</button>
+        <a href="/attendance.html"><span aria-hidden="true">✓</span> Attendance portal</a>
+      </div>
+      <div class="cg-sidebar-footer">
+        <span class="cg-status-dot" id="statusDot" aria-hidden="true"></span>
+        <span id="connectionStatus">Checking Gemini connection…</span>
+      </div>
+    </aside>
+
+    <main class="cg-main">
+      <header class="cg-topbar">
+        <button class="cg-icon-button cg-mobile-menu" id="toggleSidebar" type="button" aria-label="Toggle conversation history">☰</button>
+        <div>
+          <div class="cg-top-title">Your college, one conversation away</div>
+          <div class="cg-top-sub">Vivekananda Institute of Management · Bengaluru</div>
+        </div>
+        <a class="cg-home-link" href="/index.html">← College website</a>
+      </header>
+
+      <section class="cg-scroll" id="chatScroll" aria-live="polite" aria-relevant="additions text">
+        <div class="cg-chat" id="chatArea"></div>
+      </section>
+
+      <footer class="cg-composer-area">
+        <form class="cg-composer" id="composer">
+          <label class="visually-hidden" for="prompt">Ask CampusGPT a question</label>
+          <textarea id="prompt" rows="1" maxlength="4000" placeholder="Ask about VIM, courses, or campus life…" required></textarea>
+          <button class="cg-send" id="send" type="submit" aria-label="Send message" disabled>↑</button>
+        </form>
+        <div class="cg-composer-meta">
+          <span id="statusMessage" role="status">AI answers may be inaccurate. Verify current college information with official sources.</span>
+          <span id="charCount">0/4000</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <dialog class="cg-dialog" id="knowledgeDialog">
+    <div class="cg-dialog-head"><div><span class="cg-kicker">REFERENCE LIBRARY</span><h2>College knowledge</h2></div><button type="button" class="cg-icon-button" data-close="knowledgeDialog" aria-label="Close">×</button></div>
+    <p class="cg-dialog-intro">CampusGPT starts with information published on this website. Add verified information from official college sources to help answer more questions. Entries are saved only in this browser.</p>
+    <div id="knowledgeList" class="cg-knowledge-list"></div>
+    <form id="knowledgeForm" class="cg-knowledge-form">
+      <h3>Add a verified reference</h3>
+      <label for="kbTitle">Title</label>
+      <input id="kbTitle" maxlength="150" required placeholder="e.g. BCA programme overview">
+      <label for="kbSource">Official source</label>
+      <input id="kbSource" maxlength="400" placeholder="Official webpage or document name">
+      <label for="kbText">Verified content</label>
+      <textarea id="kbText" rows="5" maxlength="12000" required placeholder="Paste relevant information from an official source. Do not add private student data."></textarea>
+      <p class="cg-inline-status" id="knowledgeMessage" role="status"></p>
+      <button class="cg-primary-button" type="submit">＋ Add reference</button>
+    </form>
+  </dialog>
+
+  <dialog class="cg-dialog cg-settings-dialog" id="settingsDialog">
+    <div class="cg-dialog-head"><div><span class="cg-kicker">SERVER CONNECTION</span><h2>Gemini AI settings</h2></div><button type="button" class="cg-icon-button" data-close="settingsDialog" aria-label="Close">×</button></div>
+    <div class="cg-connection-card">
+      <span class="cg-status-dot" id="settingsStatusDot" aria-hidden="true"></span>
+      <div><strong id="settingsConnection">Checking connection…</strong><p id="settingsModel">Gemini model</p></div>
+    </div>
+    <p class="cg-dialog-intro">The Gemini key is configured on the server and is never sent to this page. To connect or change the key, add <code>GEMINI_API_KEY</code> to <code>backend/.env</code>, then restart the server.</p>
+    <p class="cg-dialog-intro">Get a key from <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio ↗</a>. Never paste a key into this page or a chat message.</p>
+    <button type="button" class="cg-primary-button" id="testConnection">Test Gemini connection</button>
+    <p class="cg-inline-status" id="apiTestStatus" role="status"></p>
+  </dialog>
+
+  <dialog class="cg-dialog cg-info-dialog" id="collegeDialog">
+    <div class="cg-dialog-head"><div><span class="cg-kicker">ABOUT YOUR CAMPUS</span><h2>Vivekananda Institute of Management</h2></div><button type="button" class="cg-icon-button" data-close="collegeDialog" aria-label="Close">×</button></div>
+    <p>Vivekananda Institute of Management (VIM) is a higher-education institution in Rajajinagar, Bengaluru, established in 2013–14 under Janatha Education Society. The college website describes its affiliation with Bengaluru City University and AICTE accreditation.</p>
+    <div class="cg-info-grid">
+      <article><strong>Programmes</strong><span>BBA · BCA · MBA</span></article>
+      <article><strong>Campus</strong><span>Rajajinagar, Bengaluru, Karnataka 560055</span></article>
+      <article><strong>Learning</strong><span>Smart classrooms, computer labs, and an e-library</span></article>
+      <article><strong>Contact</strong><span>9513953480 · director@vimjes.edu.in</span></article>
+    </div>
+    <p class="cg-dialog-intro">Fees, admission dates, eligibility, and current schedules are not confirmed by this assistant. Please verify them with the college office.</p>
+    <a class="cg-primary-button cg-link-button" href="/about.html">Explore the college website ↗</a>
+  </dialog>
+
+  <script src="/campusgpt.js" defer></script>
+</body>
+</html>

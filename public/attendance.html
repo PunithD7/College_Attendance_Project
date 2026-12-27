@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>College Attendance Login</title>
+  <link rel="stylesheet" href="attendance.css">
+</head>
+<body>
+  <main class="auth-wrap">
+    <section class="panel auth-panel">
+      <p class="eyebrow">COLLEGE PORTAL</p>
+      <h1>Attendance Management</h1>
+      <p class="muted">Sign in as a student or lecturer.</p>
+      <form id="loginForm">
+        <label for="role">Login type</label>
+        <select id="role" required>
+          <option value="student">Student</option>
+          <option value="lecturer">Lecturer</option>
+        </select>
+        <label for="userCode">Student ID / Lecturer ID</label>
+        <input id="userCode" autocomplete="username" required placeholder="e.g. STU001">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Login</button>
+        <p id="message" class="message" role="status"></p>
+      </form>
+      <p class="small muted">Demo: STU001 / Student@123 · LEC001 / Lecturer@123</p>
+    </section>
+  </main>
+  <script src="attendance.js"></script>
+  <script src="/campusgpt-widget.js" defer></script>
+</body>
+</html>

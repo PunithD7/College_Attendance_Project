@@ -1,0 +1,163 @@
+/* Reset default browser spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+}
+
+/* Main section */
+.why-vim {
+    width: 100%;
+    padding-bottom: 40px;
+}
+
+/* Full-width dark blue rectangle */
+.title-box {
+    width: 100%;
+    min-height: 120px;
+    background-color: #082b5c;
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 25px 15px;
+    border-radius: 0;
+}
+
+.title-box h1 {
+    font-size: 34px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Image gallery */
+.image-gallery {
+    width: 100%;
+    padding: 40px 5%;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+}
+
+/* Individual picture box */
+.gallery-item {
+    background-color: #ffffff;
+    text-align: center;
+    padding: 12px;
+
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+}
+
+/* Pictures */
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 230px;
+
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Picture names */
+.gallery-item h3 {
+    color: #082b5c;
+    font-size: 19px;
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+/* Enlarged image background */
+.modal {
+    display: none;
+
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    padding: 50px 20px 20px;
+
+    background-color: rgba(0, 0, 0, 0.9);
+
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+/* Enlarged picture */
+.modal-content {
+    max-width: 90%;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Popup picture name */
+#imageCaption {
+    color: white;
+    margin-top: 18px;
+    text-align: center;
+}
+
+/* Close button */
+.close {
+    position: absolute;
+    top: 15px;
+    right: 30px;
+
+    color: white;
+    font-size: 42px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Tablet screens */
+@media (max-width: 900px) {
+    .image-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .title-box h1 {
+        font-size: 30px;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 550px) {
+    .title-box {
+        min-height: 90px;
+    }
+
+    .title-box h1 {
+        font-size: 24px;
+    }
+
+    .image-gallery {
+        grid-template-columns: 1fr;
+        padding: 25px 5%;
+        gap: 20px;
+    }
+
+    .gallery-item img {
+        height: 220px;
+    }
+}
