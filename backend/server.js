@@ -9,7 +9,7 @@ const { notifyGuardian } = require('./services/notifications');
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
-const campusGptModel = process.env.OPENAI_MODEL || 'gpt-6-luna';
+const campusGptModel = process.env.OPENROUTER_MODEL || 'google/gemini-3.8-flash';
 const campusGptRequests = new Map();
 const campusProfile = `Vivekananda Institute of Management (VIM) is in Rajajinagar, Bengaluru, Karnataka 560055. The college website says it was established in 2013–14 under Janatha Education Society and is affiliated with Bengaluru City University and AICTE accredited. The college website lists BBA, BCA, and MBA programmes. Listed facilities and support include smart ICT-enabled classrooms, computer labs, an e-library, and placement support. The published contact page lists 9513953480 and director@vimjes.edu.in. Do not infer fees, admission dates, eligibility details, schedules, or other current policies unless they appear in the supplied college reference entries.`;
 app.use(session({
@@ -57,9 +57,9 @@ function limitCampusGptRequests(req, res, next) {
 }
 
 async function requestCampusGpt(contents, knowledge = []) {
-  const apiKey = process.env.OPENAI_API_KEY?.trim();
+  const apiKey = process.env.OPENROUTER_API_KEY?.trim();
   if (!apiKey) {
-    const error = new Error('CampusGPT is not connected yet. Add OPENAI_API_KEY to backend/.env and restart the server.');
+    const error = new Error('CampusGPT is not connected yet. Add OPENROUTER_API_KEY to backend/.env and restart the server.');
     error.statusCode = 503;
     throw error;
   }
@@ -72,9 +72,13 @@ async function requestCampusGpt(contents, knowledge = []) {
     role: message.role === 'model' ? 'assistant' : message.role,
     content: message.parts.map(part => part.text || '').join('\n')
   }));
-  const response = await fetch('https://api.openai.com/v1/responses', {
+  const response = await fetch('https://openrouter.ai/api/v1/responses', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${apiKey}`,
+      'X-OpenRouter-Title': 'CampusGPT'
+    },
     body: JSON.stringify({
       model: campusGptModel,
       instructions: systemInstruction,
@@ -92,8 +96,8 @@ async function requestCampusGpt(contents, knowledge = []) {
     data = null;
   }
   if (!response.ok) {
-    const detail = data?.error?.message || `OpenAI request failed (${response.status}).`;
-    const error = new Error(`OpenAI could not complete the request: ${detail}`);
+    const detail = data?.error?.message || `OpenRouter request failed (${response.status}).`;
+    const error = new Error(`OpenRouter could not complete the request: ${detail}`);
     error.statusCode = response.status === 429 ? 429 : 502;
     throw error;
   }
@@ -105,7 +109,7 @@ async function requestCampusGpt(contents, knowledge = []) {
     .join('\n')
     .trim();
   if (!answer) {
-    const error = new Error('OpenAI returned an empty response. Please try again.');
+    const error = new Error('OpenRouter returned an empty response. Please try again.');
     error.statusCode = 502;
     throw error;
   }
@@ -114,9 +118,9 @@ async function requestCampusGpt(contents, knowledge = []) {
 
 app.get('/api/campusgpt/status', (req, res) => {
   res.json({
-    configured: Boolean(process.env.OPENAI_API_KEY?.trim()),
+    configured: Boolean(process.env.OPENROUTER_API_KEY?.trim()),
     model: campusGptModel,
-    provider: 'OpenAI ChatGPT API',
+    provider: 'OpenRouter (Google Gemini)',
     college: 'Vivekananda Institute of Management'
   });
 });
@@ -131,7 +135,7 @@ app.post('/api/campusgpt/test', limitCampusGptRequests, async (req, res) => {
   } catch (error) {
     console.error('CampusGPT connection test failed:', error);
     res.status(error.statusCode || (error.name === 'TimeoutError' ? 504 : 502))
-      .json({ error: error.message || 'Could not connect to the OpenAI API.' });
+      .json({ error: error.message || 'Could not connect to OpenRouter.' });
   }
 });
 
@@ -177,7 +181,7 @@ app.post('/api/campusgpt/chat', limitCampusGptRequests, async (req, res) => {
   } catch (error) {
     console.error('CampusGPT request failed:', error);
     res.status(error.statusCode || (error.name === 'TimeoutError' ? 504 : 502))
-      .json({ error: error.message || 'Could not reach the OpenAI API. Check the server connection and try again.' });
+      .json({ error: error.message || 'Could not reach OpenRouter. Check the server connection and try again.' });
   }
 });
 

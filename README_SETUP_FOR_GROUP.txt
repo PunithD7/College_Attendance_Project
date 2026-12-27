@@ -36,7 +36,7 @@ Do not move files out of their folders. Keep `backend` and `public` side by side
    - `DB_PASSWORD=YOUR_MYSQL_PASSWORD`
    - Keep `DB_HOST=localhost`, `DB_PORT=3306`, `DB_NAME=college_attendance`.
 4. Replace `SESSION_SECRET` with a long random value. Do not share `.env` with others.
-5. To enable CampusGPT, create an OpenAI API key at https://platform.openai.com/api-keys and set `OPENAI_API_KEY=your_key_here` in this same local `.env` file. Set `OPENAI_MODEL=gpt-6-luna` or use another model available to your OpenAI API project. API usage may require billing to be enabled; a ChatGPT subscription does not automatically include API credits. Keep the key on the backend; never paste it into a webpage, chat, or shared file. You can leave it empty to run the rest of the website without AI chat.
+5. To enable CampusGPT, create an OpenRouter API key at https://openrouter.ai/keys and set `OPENROUTER_API_KEY=your_key_here` in this same local `.env` file. Set `OPENROUTER_MODEL=google/gemini-3.8-flash` or use another model available on OpenRouter. Usage may require OpenRouter credits. Keep the key on the backend; never paste it into a webpage, chat, or shared file. You can leave it empty to run the rest of the website without AI chat.
 
 ### D. Install Node packages
 

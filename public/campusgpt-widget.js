@@ -48,10 +48,11 @@
     messages = Array.isArray(parsed) ? parsed.filter(message =>
       message && ['user', 'assistant'].includes(message.role) && typeof message.content === 'string'
     ).slice(-20).map(message => {
-      if (message.role === 'assistant' && message.content.includes('GEMINI_API_KEY')) {
+      if (message.role === 'assistant' &&
+          (message.content.includes('GEMINI_API_KEY') || message.content.includes('OPENAI_API_KEY'))) {
         return {
           ...message,
-          content: 'CampusGPT is not connected yet. Add OPENAI_API_KEY to backend/.env and restart the server.'
+          content: 'CampusGPT is not connected yet. Add OPENROUTER_API_KEY to backend/.env and restart the server.'
         };
       }
       return message;

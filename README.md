@@ -42,16 +42,16 @@ When the server is running, it serves the `public/` folder. Copy your existing w
 The starter records an event in the notification log but does not send real messages yet. Real SMS/WhatsApp delivery requires an approved provider, credentials, consent/legal compliance, and testing. Never put provider secrets in frontend JavaScript. Add provider code only in `backend/services/notifications.js`.
 
 ## CampusGPT college assistant
-CampusGPT is available from the site-wide assistant button and at `http://localhost:3000/campusgpt.html`. It includes saved conversations, suggested questions, a local college knowledge base, source labels, and an OpenAI ChatGPT API connection test.
+CampusGPT is available from the site-wide assistant button and at `http://localhost:3000/campusgpt.html`. It includes saved conversations, suggested questions, a local college knowledge base, source labels, and an OpenRouter connection test using Google Gemini.
 
-To connect the OpenAI API, create an API key at [OpenAI API keys](https://platform.openai.com/api-keys), then add it to the **local** `backend/.env` file:
+To connect Google Gemini through OpenRouter, create an API key at [OpenRouter API keys](https://openrouter.ai/keys), then add it to the **local** `backend/.env` file:
 
 ```env
-OPENAI_API_KEY=your_key_here
-OPENAI_MODEL=gpt-6-luna
+OPENROUTER_API_KEY=your_key_here
+OPENROUTER_MODEL=google/gemini-3.8-flash
 ```
 
-Restart the backend after changing `.env`. The key is used only by the server and is never sent to the browser. OpenAI API usage may require billing to be enabled; a ChatGPT subscription does not automatically include API credits. Do not paste the key into chat, commit it, or share `.env`. Chat history and knowledge entries are stored in the current browser only, but prompts and selected references are sent to OpenAI to generate replies. The assistant has basic information about Vivekananda Institute of Management; verify admissions, fees, schedules, and other current policies with the college office.
+Restart the backend after changing `.env`. The key is used only by the server and is never sent to the browser. OpenRouter usage may require credits. Do not paste the key into chat, commit it, or share `.env`. Chat history and knowledge entries are stored in the current browser only, but prompts and selected references are sent to OpenRouter and Google Gemini to generate replies. The assistant has basic information about Vivekananda Institute of Management; verify admissions, fees, schedules, and other current policies with the college office.
 
 ## Important limitations
 - This starter seeds only demo users and sample data; add proper admin/user management before real deployment.
