@@ -33,7 +33,7 @@
       </div>
       <div class="cg-sidebar-footer">
         <span class="cg-status-dot" id="statusDot" aria-hidden="true"></span>
-        <span id="connectionStatus">Checking Gemini connection…</span>
+        <span id="connectionStatus">Checking ChatGPT connection…</span>
       </div>
     </aside>
 
@@ -83,14 +83,14 @@
   </dialog>
 
   <dialog class="cg-dialog cg-settings-dialog" id="settingsDialog">
-    <div class="cg-dialog-head"><div><span class="cg-kicker">SERVER CONNECTION</span><h2>Gemini AI settings</h2></div><button type="button" class="cg-icon-button" data-close="settingsDialog" aria-label="Close">×</button></div>
+    <div class="cg-dialog-head"><div><span class="cg-kicker">SERVER CONNECTION</span><h2>OpenAI ChatGPT API settings</h2></div><button type="button" class="cg-icon-button" data-close="settingsDialog" aria-label="Close">×</button></div>
     <div class="cg-connection-card">
       <span class="cg-status-dot" id="settingsStatusDot" aria-hidden="true"></span>
-      <div><strong id="settingsConnection">Checking connection…</strong><p id="settingsModel">Gemini model</p></div>
+      <div><strong id="settingsConnection">Checking connection…</strong><p id="settingsModel">OpenAI model</p></div>
     </div>
-    <p class="cg-dialog-intro">The Gemini key is configured on the server and is never sent to this page. To connect or change the key, add <code>GEMINI_API_KEY</code> to <code>backend/.env</code>, then restart the server.</p>
-    <p class="cg-dialog-intro">Get a key from <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio ↗</a>. Never paste a key into this page or a chat message.</p>
-    <button type="button" class="cg-primary-button" id="testConnection">Test Gemini connection</button>
+    <p class="cg-dialog-intro">Your prompts and selected college references are sent to OpenAI to generate responses. The API key stays on the server and is never sent to this page. To connect or change it, add <code>OPENAI_API_KEY</code> to <code>backend/.env</code>, then restart the server. Do not include passwords or private student data in a prompt.</p>
+    <p class="cg-dialog-intro">Create an API key at <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI API keys ↗</a>. API usage may require billing to be enabled. Never paste a key into this page or a chat message.</p>
+    <button type="button" class="cg-primary-button" id="testConnection">Test OpenAI connection</button>
     <p class="cg-inline-status" id="apiTestStatus" role="status"></p>
   </dialog>
 

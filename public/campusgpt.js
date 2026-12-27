@@ -65,7 +65,7 @@
     currentId: null,
     busy: false,
     abortController: null,
-    model: 'gemini-2.5-flash',
+    model: 'gpt-6-luna',
     configured: false
   };
   state.currentId = [...state.conversations]
@@ -81,6 +81,20 @@
       return false;
     }
   }
+
+  let migratedProviderErrors = false;
+  for (const conversation of state.conversations) {
+    for (const message of conversation.messages) {
+      if (message.role !== 'assistant') continue;
+      for (const property of ['content', 'error']) {
+        if (typeof message[property] === 'string' && message[property].includes('GEMINI_API_KEY')) {
+          message[property] = 'CampusGPT is not connected yet. Add OPENAI_API_KEY to backend/.env and restart the server.';
+          migratedProviderErrors = true;
+        }
+      }
+    }
+  }
+  if (migratedProviderErrors) save(storageKeys.conversations, state.conversations);
 
   function currentConversation() {
     return state.conversations.find(conversation => conversation.id === state.currentId) || null;
@@ -285,12 +299,12 @@
       state.model = data.model || state.model;
       const dotClass = state.configured ? 'ready' : 'error';
       $('#statusDot').className = `cg-status-dot ${dotClass}`;
-      $('#connectionStatus').textContent = state.configured ? `Gemini connected · ${state.model}` : 'Gemini setup required';
+      $('#connectionStatus').textContent = state.configured ? `ChatGPT API connected · ${state.model}` : 'ChatGPT API setup required';
       $('#settingsStatusDot').className = `cg-status-dot ${dotClass}`;
-      $('#settingsConnection').textContent = state.configured ? 'Gemini key configured on server' : 'Gemini key not configured';
+      $('#settingsConnection').textContent = state.configured ? 'OpenAI API key configured on server' : 'OpenAI API key not configured';
       $('#settingsModel').textContent = `Model: ${state.model}`;
       if (!state.configured) {
-        $('#statusMessage').textContent = 'AI chat needs a Gemini key in backend/.env. Open AI connection for setup instructions.';
+        $('#statusMessage').textContent = 'AI chat needs an OpenAI API key in backend/.env. Open AI connection for setup instructions.';
       }
     } catch (error) {
       console.error('Could not check CampusGPT connection:', error);
@@ -349,7 +363,7 @@
     const button = $('#testConnection');
     const status = $('#apiTestStatus');
     button.disabled = true;
-    status.textContent = 'Testing Gemini connection…';
+    status.textContent = 'Testing OpenAI connection…';
     try {
       const response = await fetch('/api/campusgpt/test', {
         method: 'POST',

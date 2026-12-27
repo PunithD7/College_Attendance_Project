@@ -47,7 +47,15 @@
     const parsed = stored === null ? [] : JSON.parse(stored);
     messages = Array.isArray(parsed) ? parsed.filter(message =>
       message && ['user', 'assistant'].includes(message.role) && typeof message.content === 'string'
-    ).slice(-20) : [];
+    ).slice(-20).map(message => {
+      if (message.role === 'assistant' && message.content.includes('GEMINI_API_KEY')) {
+        return {
+          ...message,
+          content: 'CampusGPT is not connected yet. Add OPENAI_API_KEY to backend/.env and restart the server.'
+        };
+      }
+      return message;
+    }) : [];
   } catch (error) {
     console.error('Could not read CampusGPT quick-chat history:', error);
   }
