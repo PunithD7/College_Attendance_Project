@@ -8,6 +8,7 @@ const pool = mysql.createPool({
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'college_attendance',
+  ssl: process.env.DB_SSL === 'true' ? {} : undefined,
   waitForConnections: true,
   connectionLimit: 10,
   dateStrings: true

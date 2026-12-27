@@ -9,6 +9,8 @@ const { notifyGuardian } = require('./services/notifications');
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+const isProduction = process.env.NODE_ENV === 'production';
+if (isProduction) app.set('trust proxy', 1);
 const campusGptModel = process.env.OPENROUTER_MODEL || 'google/gemini-3.8-flash';
 const campusGptRequests = new Map();
 const campusProfile = `Vivekananda Institute of Management (VIM) is in Rajajinagar, Bengaluru, Karnataka 560055. The college website says it was established in 2013–14 under Janatha Education Society and is affiliated with Bengaluru City University and AICTE accredited. The college website lists BBA, BCA, and MBA programmes. Listed facilities and support include smart ICT-enabled classrooms, computer labs, an e-library, and placement support. The published contact page lists 9513953480 and director@vimjes.edu.in. Do not infer fees, admission dates, eligibility details, schedules, or other current policies unless they appear in the supplied college reference entries.`;
@@ -17,7 +19,7 @@ app.use(session({
   secret: process.env.SESSION_SECRET || 'CHANGE_THIS_DEMO_SECRET_BEFORE_USE',
   resave: false,
   saveUninitialized: false,
-  cookie: { httpOnly: true, sameSite: 'lax', secure: false, maxAge: 2 * 60 * 60 * 1000 }
+  cookie: { httpOnly: true, sameSite: 'lax', secure: isProduction, maxAge: 2 * 60 * 60 * 1000 }
 }));
 
 // For integration, point this at your existing website folder instead of overwriting files.
@@ -418,4 +420,4 @@ app.get('/api/lecturer/marks', requireRole('lecturer'), async (req, res) => {
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 const port = Number(process.env.PORT || 3000);
-app.listen(port, () => console.log(`Attendance module running at http://localhost:${port}/attendance.html`));
+app.listen(port, '0.0.0.0', () => console.log(`Attendance module listening on port ${port}`));

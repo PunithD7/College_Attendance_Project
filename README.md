@@ -25,6 +25,13 @@ Demo accounts (created by seed script):
 
 Change these demo passwords before using any real data. This is a learning/demo starter, not production-ready deployment.
 
+## Deploy on Render
+The repository includes a `render.yaml` Blueprint for the Node/Express web service. Connect this GitHub repository in Render and create a Blueprint from the `main` branch. Render supplies `PORT`; the service binds to `0.0.0.0` and uses `/api/health` for health checks.
+
+The app requires MySQL. Render Blueprints can provision PostgreSQL, not MySQL, so create or use an external MySQL database and make it reachable from the Render service. Import `backend/schema.sql` into that database, then provide `DB_HOST`, `DB_USER`, and `DB_PASSWORD` when Render prompts for the Blueprint's unsynced variables. `DB_PORT` and `DB_NAME` default to `3306` and `college_attendance`; set `DB_SSL=true` if your MySQL provider requires TLS. The Blueprint generates `SESSION_SECRET` and prompts for `OPENROUTER_API_KEY`; enter secrets only in Render's environment settings, never in GitHub. Add real users and change all demo credentials before production use.
+
+After deployment, verify `/api/health`, then test login, database access, and CampusGPT from the Render URL. This repository change prepares the service configuration but does not create the Render service or external database.
+
 ## Connect to the existing website
 Add a link to the existing Attendance menu:
 `<a href="/attendance.html">Attendance</a>`
